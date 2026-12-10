@@ -1,0 +1,53 @@
+// DNI (8 números + letra). Solo comprueba el formato
+/^\d{8}[TRWAGMYFPDXBNJZSQVHLCKE]$/i
+
+// NIE (X/Y/Z + 7 números + letra)
+/^[XYZ]\d{7}[TRWAGMYFPDXBNJZSQVHLCKE]$/i
+
+// DNI o NIE
+/^(\d{8}|[XYZ]\d{7})[TRWAGMYFPDXBNJZSQVHLCKE]$/i
+
+// CIF (empresas)
+/^[ABCDEFGHJNPQRSUVW]\d{7}[0-9A-J]$/i
+
+// Código postal (01000 a 52999)
+/^(0[1-9]|[1-4]\d|5[0-2])\d{3}$/
+
+// Teléfono móvil o fijo, con o sin prefijo: +34 600 123 456, 0034-912345678...
+/^(?:(?:\+|00)34[\s.-]?)?[6-9]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}$/
+
+// Solo móviles (empiezan por 6 o 7)
+/^(?:(?:\+|00)34[\s.-]?)?[67]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}$/
+
+// IBAN español (con o sin espacios)
+/^ES\d{2}(?:\s?\d{4}){5}$/i
+
+// BIC/SWIFT de banco español
+/^[A-Z]{4}ES[A-Z\d]{2}(?:[A-Z\d]{3})?$/
+
+// Matrícula actual (1234 BCD)
+/^\d{4}[\s-]?[BCDFGHJKLMNPRSTVWXYZ]{3}$/i
+
+// Matrícula antigua provincial (M-1234-AB)
+/^[A-Z]{1,2}-?\d{4}-?[A-Z]{1,2}$/i
+
+// Número de la Seguridad Social (12 dígitos, con o sin barras)
+/^\d{2}\/?\d{8}\/?\d{2}$/
+
+// Referencia catastral (20 caracteres)
+/^[A-Z\d]{14}\d{4}[A-Z]{2}$/i
+
+// Dominio .es
+/^(?:[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?\.)+es$/i
+
+// Fecha DD/MM/AAAA (también con - o .)
+/^(0?[1-9]|[12]\d|3[01])[\/.-](0?[1-9]|1[0-2])[\/.-]\d{4}$/
+
+// Importe en formato español: 1.234.567,89
+/^\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?$/
+
+// Importe con símbolo €: "12,50 €", "1.200€"
+/\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?\s?€/g
+
+// Nombre o apellido (con tildes, ñ, guiones, apóstrofos y espacios)
+/^\p{L}+(?:[\s'-]\p{L}+)*$/u
